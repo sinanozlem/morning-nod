@@ -1,8 +1,9 @@
 // Bildirimleri gösterir, uygulamayı çevrimdışı açar.
-const V = "iyiyim-14", D = ["./", "app.css", "app.js", "qr.js", "dil.js", "app-en.js", "app-de.js", "app-es.js", "app-fr.js", "app-pt.js", "yazi/yazi.css", "manifest.webmanifest", "icon.svg", "soru.png"];
-self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(D))); self.skipWaiting() });
+const V = "iyiyim-15", D = ["./", "app.css", "app.js", "qr.js", "dil.js", "app-en.js", "app-de.js", "app-es.js", "app-fr.js", "app-pt.js", "yazi/yazi.css", "manifest.webmanifest", "icon.svg", "soru.png"];
+self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(D.map(x => new Request(x, { cache: "reload" }))))); self.skipWaiting() });
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())));
-self.addEventListener("fetch", e => { if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin) return; e.respondWith(fetch(e.request).then(r => { if (r.ok) { const k = r.clone(); caches.open(V).then(c => c.put(e.request, k)) } return r }).catch(() => caches.match(e.request, { ignoreSearch: true }).then(r => r || caches.match("./")))) });
+// GitHub Pages dosyaları 10 dakika eski gösterebilir; no-cache her açılışta değişip değişmediğini sorar.
+self.addEventListener("fetch", e => { if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin) return; e.respondWith(fetch(e.request.url, { cache: "no-cache" }).then(r => { if (r.ok) { const k = r.clone(); caches.open(V).then(c => c.put(e.request, k)) } return r }).catch(() => caches.match(e.request, { ignoreSearch: true }).then(r => r || caches.match("./")))) });
 // İlaç adı ve tarifi şifreli gelir; anahtar bu telefonda. Açılamazsa genel metin gösterilir.
 const un = s => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
 const anahtar = () => new Promise((ok, no) => { const q = indexedDB.open("morningnod", 1); q.onupgradeneeded = () => q.result.createObjectStore("a"); q.onerror = no; q.onsuccess = () => { const r = q.result.transaction("a").objectStore("a").get("anahtar"); r.onsuccess = () => { q.result.close(); ok(r.result) }; r.onerror = no } });
