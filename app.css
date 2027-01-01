@@ -45,3 +45,5 @@ dialog{border:0;border-radius:18px;padding:20px;width:min(560px,calc(100vw - 24p
 .dil{display:flex;justify-content:flex-end;align-items:center;gap:10px;font-size:16px}.dil select{width:auto;min-height:44px;padding:6px 10px}
 .d.tam{white-space:normal}
 html:not(:lang(tr)) .soru h1{font-size:clamp(28px,7.6vw,38px)}@media(max-width:380px){html:not(:lang(tr)) .sade .yuz{font-size:27px}}
+.olc{display:flex;align-items:center;gap:8px;min-height:52px}.olc>span{flex:1;min-width:0}.olc small{display:block;color:var(--soluk);font-size:15px}.olck{flex:none;width:88px;text-align:center;line-height:1.15}.olck small{font-size:14px;margin-bottom:3px}.olc:has(small+input){align-items:flex-end}.olc input{text-align:center;font-size:20px;font-weight:700}
+details>summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer;color:var(--mavi);text-decoration:underline;text-underline-offset:3px}details>div{display:grid;gap:14px}
