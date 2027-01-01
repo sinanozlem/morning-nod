@@ -41,3 +41,4 @@ dialog{border:0;border-radius:18px;padding:20px;width:min(560px,calc(100vw - 24p
 @media print{.kartlar{overflow:visible;padding:0;gap:10mm}.kesim{break-inside:avoid}nav,.yok-yazdir,#toast{display:none!important}body{background:#fff}.kart{padding:8px 0}#app{padding:0;max-width:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @page{margin:12mm}
+.madde{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px}.adim{display:flex;gap:12px;align-items:flex-start}.adim>div{flex:1;min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column;gap:4px;align-items:flex-start}.adim>i{flex:none;width:32px;height:32px;border-radius:50%;background:var(--mavi-acik);color:#0F416A;font-style:normal;font-weight:700;display:grid;place-items:center}.adim.tamam>i{background:var(--iyi-z);color:var(--iyi)}.adim .d{margin-top:6px;white-space:normal}
