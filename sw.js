@@ -1,5 +1,5 @@
 // Bildirimleri gösterir, uygulamayı çevrimdışı açar.
-const V = "iyiyim-16", D = ["./", "app.css", "app.js", "qr.js", "dil.js", "app-en.js", "app-de.js", "app-es.js", "app-fr.js", "app-pt.js", "yazi/yazi.css", "manifest.webmanifest", "icon.svg", "soru.png"];
+const V = "iyiyim-17", D = ["./", "app.css", "app.js", "qr.js", "dil.js", "app-en.js", "app-de.js", "app-es.js", "app-fr.js", "app-pt.js", "yazi/yazi.css", "manifest.webmanifest", "icon.svg", "soru.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(D.map(x => new Request(x, { cache: "reload" }))))); self.skipWaiting() });
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 // GitHub Pages dosyaları 10 dakika eski gösterebilir; no-cache her açılışta değişip değişmediğini sorar.
